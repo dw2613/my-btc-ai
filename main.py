@@ -43,6 +43,18 @@ def get_prediction():
         model = RandomForestClassifier(n_estimators=100, max_depth=6, random_state=42)
         model.fit(X_s, y)
         
+        # 정확도(score) 계산 추가
+        accuracy = model.score(X_s, y) 
+        
+        results.append({
+            'time': t, 
+            'prob': round(float(prob)*100, 1), 
+            'price': int(pred_price),
+            'accuracy': round(float(accuracy)*100, 1) # 이 줄 추가!
+        })
+
+    return int(curr_price), results
+
         # 현재 시점 예측 확률
         curr_X = scaler.transform(X.tail(1))
         prob = model.predict_proba(curr_X)[0][1]
